@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jadwal Matkul – SI 3-A (Mobile)</title>
+  <meta name="color-scheme" content="light dark">
+  <style>
+    :root{
+      --bg: #f7f7f8;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #2563eb;
+      --accent: #10b981;
+      --ring: rgba(37,99,235,.15);
+      --shadow: 0 8px 24px rgba(0,0,0,.08);
+      --radius: 16px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root{
+        --bg: #0b0c0f;
+        --card: #111318;
+        --text: #e5e7eb;
+        --muted: #9ca3af;
+        --primary: #60a5fa;
+        --accent: #34d399;
+        --ring: rgba(96,165,250,.18);
+        --shadow: 0 8px 30px rgba(0,0,0,.5);
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body{
+      margin:0; font-family: ui-sans-serif, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      background: var(--bg); color: var(--text); line-height: 1.5;
+    }
+    .container{
+      max-width: 720px; margin: 0 auto; padding: 16px clamp(16px, 5vw, 24px) 64px;
+    }
+    header{
+      position: sticky; top:0; z-index: 20; backdrop-filter: blur(6px);
+      background: color-mix(in srgb, var(--bg) 75%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--muted) 18%, transparent);
+    }
+    .heading{
+      max-width: 720px; margin: 0 auto; padding: 14px clamp(16px,5vw,24px);
+      display:flex; align-items:center; gap:12px;
+    }
+    .badge{
+      display:inline-flex; align-items:center; gap:6px; padding:6px 10px; border-radius:999px; font-size:12px; color:var(--primary);
+      background: color-mix(in srgb, var(--primary) 12%, transparent);
+      border:1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+    }
+    h1{ font-size: clamp(22px, 5.2vw, 32px); margin:0; }
+    .sub{ color:var(--muted); font-weight:500; }
+
+    .day-card{
+      background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow);
+      padding: 14px; margin: 14px 0 18px; border-left: 6px solid var(--primary);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .day-card:hover{
+      transform: translateY(-3px);
+      box-shadow: 0 10px 28px rgba(0,0,0,.12);
+    }
+    .day-head{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:8px; }
+    .day-name{ font-size: 18px; font-weight: 800; display:flex; align-items:center; gap:8px; }
+    .day-name::before{ content:"📅"; font-size:18px; }
+    .day-count{ font-size:12px; color:var(--muted); }
+
+    .session{ display:grid; grid-template-columns: 64px 1fr; gap:12px; padding:12px; border-radius:12px;
+      background: var(--bg); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--muted) 15%, transparent);
+      margin-top:10px; transition: background .2s ease;
+    }
+    .session:hover{ background: color-mix(in srgb, var(--primary) 8%, var(--card)); }
+    .time{ font-weight:800; font-size:15px; text-align:center; color:var(--primary); }
+    .time::before{ content:"⏰"; display:block; font-size:16px; margin-bottom:4px; }
+    .info{ display:flex; flex-direction:column; gap:4px; }
+    .course{ font-weight:700; }
+    .meta{ font-size:13px; color:var(--muted); }
+    .meta::before{ content:"👨‍🏫 "; }
+    .row{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+    .chip{ font-size:11px; padding:4px 8px; border-radius:999px; }
+    .chip.room{ color: var(--accent); border:1px solid color-mix(in srgb, var(--accent) 40%, transparent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
+    .chip.room::before{ content:"🏫 "; }
+    .chip.code{ color: var(--primary); border:1px solid color-mix(in srgb, var(--primary) 40%, transparent); background: color-mix(in srgb, var(--primary) 14%, transparent); }
+    .chip.code::before{ content:"🔑 "; }
+
+    .today{ border-left-color: var(--accent) !important;
+      background: color-mix(in srgb, var(--accent) 10%, var(--card));
+    }
+
+    footer{ text-align:center; color:var(--muted); font-size:12px; padding:18px 0 32px; }
+
+    @media (min-width: 560px){
+      .session{ grid-template-columns: 104px 1fr; }
+      .time{ font-size:16px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="heading">
+      <div class="badge" aria-label="Kelas">SI 3-A</div>
+      <div>
+        <h1>Jadwal Mata Kuliah</h1>
+        <div class="sub">Semester 5</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" aria-live="polite">
+    <!-- Senin -->
+    <article class="day-card" aria-labelledby="senin">
+      <div class="day-head">
+        <div class="day-name" id="senin">Senin</div>
+        <div class="day-count">2 sesi</div>
+      </div>
+      <section class="session">
+        <div class="time">18.30–20.10</div>
+        <div class="info">
+          <div class="course">IS Strategy, Management and Acquisition</div>
+          <div class="meta">Pak Jajang</div>
+          <div class="row">
+            <span class="chip room">Ruang 205</span>
+            <span class="chip code">SISC122</span>
+          </div>
+        </div>
+      </section>
+      <section class="session">
+        <div class="time">20.30–22.10</div>
+        <div class="info">
+          <div class="course">Sistem Informasi untuk Supply Chain Management</div>
+          <div class="meta">Pak Taufik</div>
+          <div class="row">
+            <span class="chip room">Ruang 205</span>
+            <span class="chip code">SISC125</span>
+          </div>
+        </div>
+      </section>
+    </article>
+
+    <!-- Selasa -->
+    <article class="day-card" aria-labelledby="selasa">
+      <div class="day-head">
+        <div class="day-name" id="selasa">Selasa</div>
+        <div class="day-count">2 sesi</div>
+      </div>
+      <section class="session">
+        <div class="time">17.10–20.30</div>
+        <div class="info">
+          <div class="course">Audit Sistem Informasi</div>
+          <div class="meta">Bu Jessica</div>
+          <div class="row">
+            <span class="chip room">Ruang 302</span>
+            <span class="chip code">SISC128</span>
+          </div>
+        </div>
+      </section>
+      <section class="session">
+        <div class="time">20.30–22.10</div>
+        <div class="info">
+          <div class="course">Sistem Manajemen Pengetahuan</div>
+          <div class="meta">Pak Supriyadi</div>
+          <div class="row">
+            <span class="chip room">Ruang 302</span>
+            <span class="chip code">SISC126</span>
+          </div>
+        </div>
+      </section>
+    </article>
+
+    <!-- Rabu -->
+    <article class="day-card" aria-labelledby="rabu">
+      <div class="day-head">
+        <div class="day-name" id="rabu">Rabu</div>
+        <div class="day-count">2 sesi</div>
+      </div>
+      <section class="session">
+        <div class="time">18.30–20.10</div>
+        <div class="info">
+          <div class="course">Solusi Bisnis Web</div>
+          <div class="meta">Pak Tresa</div>
+          <div class="row">
+            <span class="chip room">Ruang 202</span>
+            <span class="chip code">SISC124</span>
+          </div>
+        </div>
+      </section>
+      <section class="session">
+        <div class="time">20.30–22.10</div>
+        <div class="info">
+          <div class="course">Data Warehouse</div>
+          <div class="meta">Pak Tresa</div>
+          <div class="row">
+            <span class="chip room">Ruang 202</span>
+            <span class="chip code">SISC127</span>
+          </div>
+        </div>
+      </section>
+    </article>
+
+    <!-- Kamis -->
+    <article class="day-card" aria-labelledby="kamis">
+      <div class="day-head">
+        <div class="day-name" id="kamis">Kamis</div>
+        <div class="day-count">1 sesi</div>
+      </div>
+      <section class="session">
+        <div class="time">18.30–22.10</div>
+        <div class="info">
+          <div class="course">Proyek Audit</div>
+          <div class="meta">Pak Taufik</div>
+          <div class="row">
+            <span class="chip room">D4 Coll. Room 1</span>
+            <span class="chip code">SISC129</span>
+          </div>
+        </div>
+      </section>
+    </article>
+
+    <!-- Jumat -->
+    <article class="day-card" aria-labelledby="jumat">
+      <div class="day-head">
+        <div class="day-name" id="jumat">Jumat</div>
+        <div class="day-count">1 sesi</div>
+      </div>
+      <section class="session">
+        <div class="time">18.30–22.10</div>
+        <div class="info">
+          <div class="course">Manajemen Proyek Sistem Informasi</div>
+          <div class="meta">Pak Jajang</div>
+          <div class="row">
+            <span class="chip room">D4 Coll. Room 1</span>
+            <span class="chip code">SISC123</span>
+          </div>
+        </div>
+      </section>
+    </article>
+
+  </main>
+
+  <footer>
+    © 2025 – Sistem Informasi 3-A • By Perdizx.
+  </footer>
+
+  <script>
+    const days = ["minggu","senin","selasa","rabu","kamis","jumat","sabtu"];
+    const today = new Date().getDay();
+    const id = days[today];
+    const el = document.getElementById(id);
+    if(el){
+      el.closest(".day-card").classList.add("today");
+    }
+  </script>
+</body>
+</html>
